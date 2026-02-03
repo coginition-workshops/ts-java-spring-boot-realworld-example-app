@@ -2,9 +2,9 @@ package io.spring.api;
 
 import io.spring.application.ArticleQueryService;
 import io.spring.application.Page;
-import io.spring.application.article.ArticleCommandService;
 import io.spring.application.article.NewArticleParam;
-import io.spring.core.article.Article;
+import io.spring.application.data.ArticleData;
+import io.spring.application.facade.ArticleFacade;
 import io.spring.core.user.User;
 import java.util.HashMap;
 import javax.validation.Valid;
@@ -18,21 +18,26 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST API controller for article collection operations.
+ * Uses ArticleFacade for create operations and ArticleQueryService for queries,
+ * keeping this controller as a thin adapter.
+ */
 @RestController
 @RequestMapping(path = "/articles")
 @AllArgsConstructor
 public class ArticlesApi {
-  private ArticleCommandService articleCommandService;
+  private ArticleFacade articleFacade;
   private ArticleQueryService articleQueryService;
 
   @PostMapping
   public ResponseEntity createArticle(
       @Valid @RequestBody NewArticleParam newArticleParam, @AuthenticationPrincipal User user) {
-    Article article = articleCommandService.createArticle(newArticleParam, user);
+    ArticleData articleData = articleFacade.createArticle(newArticleParam, user);
     return ResponseEntity.ok(
         new HashMap<String, Object>() {
           {
-            put("article", articleQueryService.findById(article.getId(), user).get());
+            put("article", articleData);
           }
         });
   }
