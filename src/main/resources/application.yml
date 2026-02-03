@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+aws:
+  dynamodb:
+    endpoint: ${AWS_DYNAMODB_ENDPOINT:http://localhost:8000}
+    region: ${AWS_REGION:us-east-1}
+    table-name: ${DYNAMODB_TABLE_NAME:Employee}
+    
+logging:
+  level:
+    com.example.employeemanagement: DEBUG
+    software.amazon.awssdk: INFO
