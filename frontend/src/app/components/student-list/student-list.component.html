@@ -1,0 +1,61 @@
+<div class="student-list-container">
+  <div class="header">
+    <h1>Student Inventory System</h1>
+    <button class="btn btn-primary" (click)="addStudent()">Add New Student</button>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+      placeholder="Search by name, student ID, or email..."
+      class="search-input"
+    />
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    Loading students...
+  </div>
+
+  <div class="table-container" *ngIf="!loading && filteredStudents.length > 0">
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>Student ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Course</th>
+          <th>Department</th>
+          <th>Year</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredStudents">
+          <td>{{ student.studentId }}</td>
+          <td>{{ student.firstName }} {{ student.lastName }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.phone || '-' }}</td>
+          <td>{{ student.course || '-' }}</td>
+          <td>{{ student.department || '-' }}</td>
+          <td>{{ student.year || '-' }}</td>
+          <td class="actions">
+            <button class="btn btn-info btn-sm" (click)="viewStudent(student.id!)">View</button>
+            <button class="btn btn-warning btn-sm" (click)="editStudent(student.id!)">Edit</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteStudent(student.id!)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="no-data" *ngIf="!loading && filteredStudents.length === 0">
+    <p>No students found.</p>
+  </div>
+</div>

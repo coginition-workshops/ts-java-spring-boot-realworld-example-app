@@ -1,0 +1,156 @@
+<div class="student-form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Edit Student' : 'Add New Student' }}</h1>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="success-message" *ngIf="success">
+    {{ success }}
+  </div>
+
+  <div class="loading" *ngIf="loading && isEditMode && !student.studentId">
+    Loading student details...
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #studentForm="ngForm" *ngIf="!loading || student.studentId">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="studentId">Student ID *</label>
+        <input
+          type="text"
+          id="studentId"
+          name="studentId"
+          [(ngModel)]="student.studentId"
+          required
+          maxlength="20"
+          class="form-control"
+          placeholder="Enter student ID"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="student.email"
+          required
+          email
+          class="form-control"
+          placeholder="Enter email address"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="firstName">First Name *</label>
+        <input
+          type="text"
+          id="firstName"
+          name="firstName"
+          [(ngModel)]="student.firstName"
+          required
+          maxlength="50"
+          class="form-control"
+          placeholder="Enter first name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Last Name *</label>
+        <input
+          type="text"
+          id="lastName"
+          name="lastName"
+          [(ngModel)]="student.lastName"
+          required
+          maxlength="50"
+          class="form-control"
+          placeholder="Enter last name"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          [(ngModel)]="student.phone"
+          maxlength="15"
+          class="form-control"
+          placeholder="Enter phone number"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="year">Year</label>
+        <input
+          type="number"
+          id="year"
+          name="year"
+          [(ngModel)]="student.year"
+          min="1"
+          max="6"
+          class="form-control"
+          placeholder="Enter year (1-6)"
+        />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="course">Course</label>
+        <input
+          type="text"
+          id="course"
+          name="course"
+          [(ngModel)]="student.course"
+          maxlength="100"
+          class="form-control"
+          placeholder="Enter course name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="department">Department</label>
+        <input
+          type="text"
+          id="department"
+          name="department"
+          [(ngModel)]="student.department"
+          maxlength="50"
+          class="form-control"
+          placeholder="Enter department"
+        />
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="address">Address</label>
+      <textarea
+        id="address"
+        name="address"
+        [(ngModel)]="student.address"
+        maxlength="200"
+        class="form-control"
+        rows="3"
+        placeholder="Enter address"
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!studentForm.valid || loading">
+        {{ loading ? 'Saving...' : (isEditMode ? 'Update Student' : 'Add Student') }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,68 @@
+<div class="student-detail-container">
+  <div class="header">
+    <h1>Student Details</h1>
+    <button class="btn btn-secondary" (click)="goBack()">Back to List</button>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    Loading student details...
+  </div>
+
+  <div class="student-card" *ngIf="!loading && student">
+    <div class="card-header">
+      <h2>{{ student.firstName }} {{ student.lastName }}</h2>
+      <span class="student-id">{{ student.studentId }}</span>
+    </div>
+
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-item">
+          <label>Email</label>
+          <span>{{ student.email }}</span>
+        </div>
+        <div class="info-item">
+          <label>Phone</label>
+          <span>{{ student.phone || 'Not provided' }}</span>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-item">
+          <label>Course</label>
+          <span>{{ student.course || 'Not provided' }}</span>
+        </div>
+        <div class="info-item">
+          <label>Department</label>
+          <span>{{ student.department || 'Not provided' }}</span>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-item">
+          <label>Year</label>
+          <span>{{ student.year || 'Not provided' }}</span>
+        </div>
+      </div>
+
+      <div class="info-row full-width">
+        <div class="info-item">
+          <label>Address</label>
+          <span>{{ student.address || 'Not provided' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-actions">
+      <button class="btn btn-warning" (click)="editStudent()">Edit</button>
+      <button class="btn btn-danger" (click)="deleteStudent()">Delete</button>
+    </div>
+  </div>
+
+  <div class="no-data" *ngIf="!loading && !student && !error">
+    <p>Student not found.</p>
+  </div>
+</div>
